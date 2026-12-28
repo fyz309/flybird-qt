@@ -2,9 +2,11 @@
 
 华中科技大学网络空间安全学院 · 软件工程课程小组项目
 
-一个使用 **C++ / Qt 6 Widgets** 编写的桌面小游戏，玩法参考经典 Flappy Bird：操控小鸟穿过不断出现的管道，尽可能获得更高的分数。重新设计了背景与小鸟图片，画面大小为 400 × 600。
+一个使用 **C++ / Qt 6 Widgets** 编写的桌面小游戏，玩法参考经典 Flappy Bird：操控小鸟穿过不断出现的管道，尽可能获得更高的分数。重新设计了背景（如下图）与小鸟图片，画面大小为 400 × 600。
 
-<img src="background-day-1.png" alt="左对齐图片" style="float: left; margin-right: 20px;">
+<img src="background-day-1.png" alt="示例图片" style="float: center; ">
+<br>
+
 ## 玩法与操作
 
 （以发行包为准）
@@ -55,7 +57,7 @@ mingw32-make      # 使用 MSVC 时改用 nmake
 > - 构建产物、Qt Creator 本机配置、压缩包等已由 `.gitignore` 排除，请不要提交到仓库；可玩版本请发布到 Releases。
 
 ## 项目结构
-
+```
 .
 ├── flyBrid/
 |       ├── flyBrid.pro          # qmake 工程文件（游戏本体）
@@ -67,6 +69,7 @@ mingw32-make      # 使用 MSVC 时改用 nmake
 │       ├── assets/images/       # 背景、小鸟、管道、结束画面素材
 │       └── flybird/             # Qt 界面 / 翻译示例工程（非游戏本体）
 ├── *.docx / *.doc               # 课程报告（需求、OOA、OOD、测试）
+├── background-day-1.png         # 示例图片
 ├── README.md
 └── .gitignore
 ```
@@ -94,5 +97,5 @@ mingw32-make      # 使用 MSVC 时改用 nmake
 
 ## 使用说明
 
-本项目为软件工程课程小组作业，代码与文档仅供课程学习、交流与评审使用。
+本项目为软件工程课程小组作业，代码与文档仅供课程学习、交流与评审使用。<br>
 v1.2暂未提供源码，因为小组的成员弄丢了🤨🤨🤨
