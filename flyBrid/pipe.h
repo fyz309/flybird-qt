@@ -1,25 +1,18 @@
-#ifndef PIPE_H
-#define PIPE_H
+#pragma once
+#include <QGraphicsItem>
+#include "world.h"
 
-#include <QGraphicsItemGroup>
-#include <QGraphicsPixmapItem>
-
-class Pipe : public QGraphicsItemGroup {
+class Pipe : public QGraphicsItem {
 public:
-	Pipe();
-	void movePipe();
-	QRectF boundingRect() const override;  // 自定义边界矩形
-	QPainterPath shape() const override;   // 自定义形状，便于碰撞检测
-
-public:
-	bool isPassed;
+    explicit Pipe(int previousTop = -1, World::Difficulty mode = World::Levels[0]);
+    QRectF boundingRect() const override;
+    QPainterPath shape() const override;
+    void paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget*) override;
+    int top() const { return upper; }
+    int gap() const { return opening; }
+    qreal rightEdge() const { return x() + World::PipeWidth; }
+    bool isPassed = false;
 private:
-	QGraphicsPixmapItem* topPipe;
-	QGraphicsPixmapItem* bottomPipe;
-	int speed;
-	int gap;
-	int topHeight;
-	int bottomHeight;
+    int upper;
+    const int opening;
 };
-
-#endif // PIPE_H

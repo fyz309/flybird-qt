@@ -22,16 +22,19 @@ DEFINES += QT_DEPRECATED_WARNINGS
 # You can also select to disable deprecated APIs only up to a certain version of Qt.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
-CONFIG += c++11
+CONFIG += c++17
+win32:LIBS += -lxaudio2_8 -lole32
 
 SOURCES += \
         main.cpp \
-        brid.cpp \
+    audio.cpp \
+    scenery.cpp \
+    bird.cpp \
     game.cpp \
     pipe.cpp
 
+HEADERS += world.h audio.h scenery.h
 HEADERS += \
-        brid.h \
     game.h \
     pipe.h \
     bird.h
@@ -51,3 +54,5 @@ DISTFILES += \
     assets/images/bluebird-upflap.png \
     assets/images/gameover.png \
     assets/images/pipe-green.png
+
+

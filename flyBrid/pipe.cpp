@@ -1,51 +1,48 @@
 #include "pipe.h"
+#include <QPainter>
 #include <QRandomGenerator>
-#include <QGraphicsScene>
 
-Pipe::Pipe() : speed(5), gap(180),isPassed(false) {
-	// 随机生成管道高度
-	topHeight = QRandomGenerator::global()->bounded(100,250);
-	bottomHeight = 600 - topHeight - gap;
+namespace {
+constexpr int Cap = 26;
+constexpr int Inset = 5;
 
-	// 加载并缩放下管道图片
-	bottomPipe = new QGraphicsPixmapItem(QPixmap(":/assets/images/pipe-green.png").scaled(50,bottomHeight, Qt::IgnoreAspectRatio));
-	// 加载上管道图片，并进行180度旋转
-	QPixmap pixmap(":/assets/images/pipe-green.png");
-	QTransform transform;
-	transform.translate(pixmap.width() / 2, pixmap.height() / 2);  // 设置旋转中心到图片中心
-	transform.rotate(180);  // 旋转180度
-	transform.translate(-pixmap.width() / 2, -pixmap.height() / 2);  // 还原位置
-	QPixmap rotatedPixmap = pixmap.transformed(transform);
-	// 将旋转后的图片缩放并作为上管道
-	topPipe = new QGraphicsPixmapItem(rotatedPixmap.scaled(50,topHeight, Qt::IgnoreAspectRatio));
-	// 将上、下管道加入到该组中
-	addToGroup(topPipe);
-	addToGroup(bottomPipe);
-
-	// 设置上管道和下管道的位置
-	topPipe->setPos(0, 0);  // 上管道位于(0,0)
-	bottomPipe->setPos(0, topHeight + gap);  // 下管道位于上管道的下方，并留有空隙
-
-	// 将整个组移动到屏幕的右侧开始位置
-	setPos(400, 0);
+void stripe(QPainter* p, const QRect& box) {
+    const int x = box.x(), y = box.y(), w = box.width(), h = box.height();
+    p->fillRect(box, QColor("#543847"));
+    p->fillRect(x+3, y+3, w-6, h-6, QColor("#73BF2E"));
+    p->fillRect(x+6, y+3, 5, h-6, QColor("#E4FD8B"));
+    p->fillRect(x+11, y+3, 6, h-6, QColor("#9CE659"));
+    p->fillRect(x+w-16, y+3, 13, h-6, QColor("#558022"));
+    p->fillRect(x+w-21, y+3, 3, h-6, QColor("#649E23"));
+    p->fillRect(x+3, y+3, w-6, 3, QColor("#CBF47F"));
+}
 }
 
-void Pipe::movePipe() {
-	// 管道向左移动
-	setX(x() - speed);
+Pipe::Pipe(int previousTop, World::Difficulty mode) : opening(mode.gap) {
+    const int low = previousTop < 0 ? 100 : qMax(100, previousTop - mode.maxChange);
+    const int high = previousTop < 0 ? 350 : qMin(350, previousTop + mode.maxChange);
+    upper = QRandomGenerator::global()->bounded(low, high + 1);
+    setPos(World::Width, 0);
 }
 
 QRectF Pipe::boundingRect() const {
-	// 返回上下管道的联合矩形区域
-	QRectF topRect = topPipe->boundingRect().translated(topPipe->pos());
-	QRectF bottomRect = bottomPipe->boundingRect().translated(bottomPipe->pos());
-	return topRect.united(bottomRect);
+    return {0, 0, World::PipeWidth, World::Ground};
 }
 
 QPainterPath Pipe::shape() const {
-	// 定义碰撞检测区域
-	QPainterPath path;
-	path.addRect(topPipe->boundingRect().translated(topPipe->pos()));
-	path.addRect(bottomPipe->boundingRect().translated(bottomPipe->pos()));
-	return path;
+    const int bottom = upper + opening;
+    QPainterPath path;
+    path.addRect(Inset, 0, World::PipeWidth-2*Inset, upper-Cap);
+    path.addRect(0, upper-Cap, World::PipeWidth, Cap);
+    path.addRect(0, bottom, World::PipeWidth, Cap);
+    path.addRect(Inset, bottom+Cap, World::PipeWidth-2*Inset, World::Ground-bottom-Cap);
+    return path;
+}
+
+void Pipe::paint(QPainter* p, const QStyleOptionGraphicsItem*, QWidget*) {
+    const int bottom = upper + opening;
+    stripe(p, {Inset, 0, World::PipeWidth-2*Inset, upper-Cap});
+    stripe(p, {0, upper-Cap, World::PipeWidth, Cap});
+    stripe(p, {0, bottom, World::PipeWidth, Cap});
+    stripe(p, {Inset, bottom+Cap, World::PipeWidth-2*Inset, World::Ground-bottom-Cap});
 }
