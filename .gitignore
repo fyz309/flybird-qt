@@ -1,0 +1,57 @@
+# ==========================================================
+# FlyBird 仓库忽略规则
+# 原则：源码与文档进仓库，构建产物和可玩压缩包不进仓库
+# （可玩版本请上传到 GitHub Releases）
+# ==========================================================
+
+# ---- 构建目录与编译中间文件 ----
+build/
+build-*/
+debug/
+release/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+Makefile*
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.qm
+.qmake.stash
+.qmake.cache
+moc_*
+ui_*
+qrc_*
+*.autosave
+
+# ---- Qt Creator / IDE 本机配置 ----
+*.pro.user*
+*.user
+*.user.*
+.qtcreator/
+.qtc_clangd/
+.vscode/
+.idea/
+
+# ---- 发行包与压缩包（改放到 GitHub Releases） ----
+FlyBird_*_Win64/
+*.zip
+*.7z
+*.rar
+
+# ---- 文档转换与设计过程内部目录 ----
+_design_doc_qa/
+_doc_v1_media/
+
+# ---- 操作系统文件 ----
+Thumbs.db
+.DS_Store
+Desktop.ini
