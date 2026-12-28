@@ -1,20 +1,20 @@
-#ifndef BIRD_H
-#define BIRD_H
-
+#pragma once
 #include <QGraphicsPixmapItem>
-#include <QPixmap>
+#include <array>
 
 class Bird : public QGraphicsPixmapItem {
 public:
     Bird();
-    void flap();
-    void updatePosition();
     void reset();
-
+    void flap();
+    void setStyle(bool gold, bool shades);
+    void setCrowned(bool enabled) { crown->setVisible(enabled); }
+    bool crowned() const { return crown->isVisible(); }
+    void updatePosition(qreal frames);
+    QRectF hitBox() const;
 private:
-    qreal velocity;
-    qreal gravity;
-    qreal lift;
+    std::array<QPixmap, 3> wings;
+    QGraphicsPixmapItem* crown;
+    qreal velocity = 0;
+    qreal phase = 0;
 };
-
-#endif // BIRD_H

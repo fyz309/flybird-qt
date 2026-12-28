@@ -1,5 +1,10 @@
 <RCC>
     <qresource prefix="/">
+        <file>assets/audio/spring.pcm</file>
+        <file>assets/audio/flap.pcm</file>
+        <file>assets/audio/score.pcm</file>
+        <file>assets/audio/hit.pcm</file>
+        <file>assets/audio/over.pcm</file>
         <file>assets/images/background-day.png</file>
         <file>assets/images/bluebird-downflap.png</file>
         <file>assets/images/bluebird-midflap.png</file>
